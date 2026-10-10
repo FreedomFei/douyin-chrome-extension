@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>视频播放</title>
+  <link rel="stylesheet" href="player.css">
+</head>
+<body>
+  <main class="wrap">
+    <div class="stage">
+      <video id="video" controls autoplay playsinline></video>
+      <div id="error" class="error" hidden></div>
+    </div>
+    <section class="meta">
+      <!-- 字段行由 player.js 按 fields.js 的配置生成 -->
+      <div id="fields" class="fields"></div>
+      <div class="tools">
+        <span class="line">线路 <select id="line"></select></span>
+        <button id="copyAll">复制全部信息</button>
+        <a id="rawLink" target="_blank" rel="noreferrer">直接打开视频地址</a>
+      </div>
+    </section>
+  </main>
+  <script src="fields.js"></script>
+  <script src="player.js"></script>
+</body>
+</html>

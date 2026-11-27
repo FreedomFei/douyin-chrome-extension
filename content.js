@@ -450,7 +450,13 @@
       '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">' +
       '<rect x="1.75" y="2.75" width="12.5" height="10.5" rx="1.5"/>' +
       '<rect x="9.5" y="2.75" width="4.75" height="10.5" fill="currentColor" stroke="none"/></svg>';
-    const head = el('div', { class: 'head' }, titleEl, dockBtn);
+    // 关闭：隐藏面板（和点工具栏图标一样，状态会记住；再点工具栏图标可重新打开）
+    const closeBtn = el('button', { class: 'icon-btn', title: '关闭（点工具栏图标可重新打开）' });
+    closeBtn.innerHTML =
+      '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">' +
+      '<path d="M4 4l8 8M12 4l-8 8"/></svg>';
+    closeBtn.addEventListener('click', () => setVisible(false));
+    const head = el('div', { class: 'head' }, titleEl, dockBtn, closeBtn);
     // 上：视频列表；下：选中视频的信息
     const listHead = el('div', { class: 'sec-title' });
     const list = el('div', { class: 'list' });
